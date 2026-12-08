@@ -31,9 +31,16 @@ using UnityEngine;
 using UnityEngine.Diagnostics;
 using UnityEngine.Playables;
 using Formatting = Newtonsoft.Json.Formatting;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class UnityLinkManager : Editor
     {
         #region Import

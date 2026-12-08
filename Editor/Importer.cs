@@ -22,9 +22,16 @@ using System.IO;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class Importer
     {
         private readonly GameObject fbx;
@@ -2011,7 +2018,18 @@ namespace Reallusion.Import
                     matJson, "Textures/Glow",
                     medDetail))
                 {
+#if UNITY_6000_7_OR_NEWER
+                    var flags = mat.globalIlluminationFlags;
+                    flags &= ~MaterialGlobalIlluminationFlags.EmissiveIsBlack;  // clear the EmissiveIsBlack bit
+                    flags |= MaterialGlobalIlluminationFlags.RealtimeDirectEmission; // controls the _EMISSION keyword
+
+                    // If we want GI contribution as well, add these:
+                    // flags |= MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
+                    // flags |= MaterialGlobalIlluminationFlags.BakedEmission;
+                    mat.globalIlluminationFlags = flags;
+#else
                     mat.globalIlluminationFlags = mat.globalIlluminationFlags | MaterialGlobalIlluminationFlags.AnyEmissive;
+#endif
                     mat.EnableKeyword("_EMISSION");
                 }
             }

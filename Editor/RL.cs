@@ -24,6 +24,9 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.AssetImporters;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
@@ -50,6 +53,10 @@ namespace Reallusion.Import
     /// <summary>
     ///     Functions taken from old Reallusion AutoSetup...
     /// </summary>
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class RL
     {
         // Applicable CC character generation:        

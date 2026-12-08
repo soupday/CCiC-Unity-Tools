@@ -18,9 +18,16 @@
 
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class AnimPlayerWindow
     {
         public static bool isShown = false;
@@ -32,17 +39,17 @@ namespace Reallusion.Import
 #endif
         private static float width = 320f;
         private static float height = 26f;
-        
+
         public static void OnSceneGUI(SceneView sceneView)
         {
             height = 72f;
             if (AnimPlayerGUI.AnimFoldOut) height += 140f;
             if (AnimPlayerGUI.FaceFoldOut) height += 90f;
-            
+
             float x = sceneView.position.width - width - xpadding;
             float y = sceneView.position.height - height - ypadding;
 
-            sceneView.autoRepaintOnSceneChange = true;            
+            sceneView.autoRepaintOnSceneChange = true;
 
             var windowOverlayRect = new Rect(x, y, width, height);
 
@@ -65,34 +72,34 @@ namespace Reallusion.Import
             GUILayout.Window(id, windowOverlayRect, DoWindow, name);
         }
         private static bool doneOnce = false;
-        public static void ShowPlayer() 
+        public static void ShowPlayer()
         {
             if (!isShown)
-            {                
+            {
                 SceneView.duringSceneGui -= AnimPlayerWindow.OnSceneGUI;
                 SceneView.duringSceneGui += AnimPlayerWindow.OnSceneGUI;
                 isShown = true;
                 doneOnce = false;
             }
         }
-        
+
         public static void HidePlayer()
         {
             if (isShown)
-            {                
+            {
                 SceneView.duringSceneGui -= AnimPlayerWindow.OnSceneGUI;
                 AnimPlayerGUI.CleanUp();
-                
+
                 isShown = false;
-            }            
+            }
         }
-        
+
         public static void DoWindow(int id)
-        {            
+        {
             AnimPlayerGUI.DrawPlayer();
             AnimPlayerGUI.DrawFacialMorph();
         }
-        
+
         public static void Empty(int id)
         {
             Util.LogDetail("Showing " + id);

@@ -21,10 +21,17 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Overlays;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
     [Overlay(typeof(SceneView), "Animation Retarget Tools", "Animation Retarget Tools")]
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class AnimRetargetOverlay : IMGUIOverlay, ITransientOverlay
     {
         public static List<AnimRetargetOverlay> createdOverlays = new List<AnimRetargetOverlay>();
@@ -67,12 +74,12 @@ namespace Reallusion.Import
 
         AnimRetargetOverlay()
         {
-            isVisible = visibility;            
-        }                
+            isVisible = visibility;
+        }
 
         public void Show()
         {
-            setInitialPosition = true;            
+            setInitialPosition = true;
             Undock();
             Undock();
             collapsed = false;
@@ -89,12 +96,12 @@ namespace Reallusion.Import
         }
 
         public override void OnCreated()
-        {            
+        {
             createdOverlays.Add(this);
         }
 
         public override void OnWillBeDestroyed()
-        {            
+        {
             if (createdOverlays.Contains(this))
             {
                 Hide();
@@ -109,7 +116,7 @@ namespace Reallusion.Import
             GUILayout.Space(0f);
             // (x:0.00, y:0.00, width:313.00, height:248.00 -> 270.00)
             Rect pos = new Rect(0f, 0f, width, height);
-            
+
             AnimRetargetGUI.DrawRetargeter(pos);
 
             if (setInitialPosition)

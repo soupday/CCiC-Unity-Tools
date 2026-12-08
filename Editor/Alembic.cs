@@ -20,15 +20,22 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class Alembic
     {
 
         public static List<string> FindAlembics(string characterName, string characterFolder)
         {
-            List<string> alembicGuids = new List<string>();            
+            List<string> alembicGuids = new List<string>();
 
             string rootFolder = "Assets/Alembic/" + characterName;
             string charFolder = characterFolder + "/Alembic/" + characterName;
@@ -79,14 +86,14 @@ namespace Reallusion.Import
 
         public static void ProcessAlembics(GameObject sourceFbx, string characterName, string characterFolder)
         {
-            List<string> guids = FindAlembics(characterName, characterFolder);                        
+            List<string> guids = FindAlembics(characterName, characterFolder);
 
             if (Util.FindCharacterPrefabs(sourceFbx, out GameObject mainPrefab, out GameObject bakedPrefab))
             {
                 List<GameObject> sourcePrefabs = new List<GameObject>();
                 List<GameObject> outputPrefabs = new List<GameObject>();
                 if (mainPrefab) sourcePrefabs.Add(mainPrefab);
-                if (bakedPrefab) sourcePrefabs.Add(bakedPrefab);                
+                if (bakedPrefab) sourcePrefabs.Add(bakedPrefab);
 
                 foreach (GameObject sourcePrefab in sourcePrefabs)
                 {
@@ -108,7 +115,7 @@ namespace Reallusion.Import
                         GameObject scenePrefab = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
                         if (scenePrefab)
                         {
-                            MeshRenderer[] renderers = scenePrefab.GetComponentsInChildren<MeshRenderer>();                            
+                            MeshRenderer[] renderers = scenePrefab.GetComponentsInChildren<MeshRenderer>();
 
                             foreach (MeshRenderer renderer in renderers)
                             {
@@ -119,13 +126,13 @@ namespace Reallusion.Import
                                 if (sourceMaterials.TryGetValue(key, out mat))
                                 {
                                     renderer.sharedMaterial = mat;
-                                    found = true;                                    
+                                    found = true;
                                 }
                                 else
                                 {
                                     MeshFilter mf = renderer.gameObject.GetComponent<MeshFilter>();
                                     Mesh m = mf.sharedMesh;
-                                    int triangles = m.triangles.Length / 3;                                    
+                                    int triangles = m.triangles.Length / 3;
 
                                     foreach (MaterialMeshPair mmp in materialMeshes)
                                     {
@@ -133,7 +140,7 @@ namespace Reallusion.Import
                                         {
                                             mat = mmp.mat;
                                             renderer.sharedMaterial = mat;
-                                            found = true;                                            
+                                            found = true;
                                             break;
                                         }
                                     }
@@ -168,7 +175,7 @@ namespace Reallusion.Import
                                     Util.LogWarn("Could not find material: " + key);
                                 }
                             }
-                        }                        
+                        }
 
                         GameObject newPrefab = PrefabUtility.SaveAsPrefabAsset(scenePrefab, prefabSavePath);
                         outputPrefabs.Add(newPrefab);
@@ -178,19 +185,19 @@ namespace Reallusion.Import
 
                 Selection.objects = outputPrefabs.ToArray();
             }
-        }   
+        }
 
         public static void Fix(MeshRenderer renderer, Material mat)
         {
-            
+
         }
-        
-        public struct MaterialMeshPair 
-        { 
-            public Material mat; 
-            public int triangleCount;           
+
+        public struct MaterialMeshPair
+        {
+            public Material mat;
+            public int triangleCount;
         }
-        
+
         public static Dictionary<string, Material> GetSourceMaterials(GameObject sourcePrefab, out List<MaterialMeshPair> materialMeshes)
         {
             Dictionary<string, Material> materials = new Dictionary<string, Material>();
@@ -211,7 +218,7 @@ namespace Reallusion.Import
                     Mesh mesh = renderer.sharedMesh;
                     int triangles = mesh.triangles.Length / 3;
                     if (mesh.subMeshCount > 1)
-                        triangles = mesh.GetSubMesh(index).indexCount / 3;                    
+                        triangles = mesh.GetSubMesh(index).indexCount / 3;
                     materialMeshes.Add(new MaterialMeshPair() { mat = mat, triangleCount = triangles });
 
                     if (matName.Contains("_Transparency")) matName = matName.Replace("_Transparency", "");
@@ -222,7 +229,7 @@ namespace Reallusion.Import
                         int i = objName.IndexOf("_Extracted");
                         objName = objName.Substring(0, i);
                     }
-                    
+
                     if (renderer.sharedMaterials.Length == 1)
                     {
                         // single material key

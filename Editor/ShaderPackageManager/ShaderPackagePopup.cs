@@ -18,18 +18,25 @@
 
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ShaderPackagePopup : EditorWindow
     {
-        public static ShaderPackagePopup Instance;        
+        public static ShaderPackagePopup Instance;
         private float BUTTON_WIDTH = 110f;
         private static string popupMessage = "";
         private static PopupType WindowPopupType;
-        
+
         public static bool OpenPopupWindow(PopupType popupType, string message)
-        {            
+        {
             if (EditorWindow.HasOpenInstances<ShaderPackagePopup>())
                 Instance = GetWindow<ShaderPackagePopup>();
             else
@@ -72,10 +79,10 @@ namespace Reallusion.Import
         private static void CreateWindow(string title, string message, bool showUtility)
         {
             float width = 330f;
-            float height = 120f;            
-            Rect centerPosition = Util.GetRectToCenterWindow(width, height);            
+            float height = 120f;
+            Rect centerPosition = Util.GetRectToCenterWindow(width, height);
             Instance = ScriptableObject.CreateInstance<ShaderPackagePopup>();
-            
+
             Instance.titleContent = new GUIContent(title);
             Instance.minSize = new Vector2(width, height);
             Instance.maxSize = new Vector2(width, height);

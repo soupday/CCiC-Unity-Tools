@@ -26,9 +26,16 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using Formatting = Newtonsoft.Json.Formatting;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class BoneEditor : EditorWindow
     {
         #region Utils

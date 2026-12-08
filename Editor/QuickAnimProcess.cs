@@ -38,7 +38,13 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
+#if UNITY_6000_3_OR_NEWER
+[NoAutoStaticsCleanup]
+#endif
 public class QuickAnimProcess : Editor
 {
     [MenuItem("Assets/Quick Animation Processing/Process Jaw Animations", priority = 2001)]
@@ -147,7 +153,7 @@ public class QuickAnimProcess : Editor
                 if (!force)
                 {
                     if (!IsJawOpen(workingClip))
-                    process = false;
+                        process = false;
                     Debug.LogWarning("Jaw Curve data found in: " + subObject.name + ". Use the force option to overwrite data.");
                 }
 

@@ -28,9 +28,15 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace Reallusion.Import
 {
-
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class UnityLinkManagerWindow : EditorWindow
     {
         #region Menu (disused)
@@ -1298,6 +1304,9 @@ namespace Reallusion.Import
         }
     }
 
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class TextFieldHistory : EditorWindow
     {
         static TextFieldHistory textFieldHistory = null;

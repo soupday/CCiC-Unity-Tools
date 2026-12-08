@@ -18,9 +18,16 @@
 
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class AnimRetargetWindow
     {
         public static bool isShown = false;
@@ -39,14 +46,14 @@ namespace Reallusion.Import
 
             var windowOverlayRect = new Rect(x, y, width, height);
             GUIStyle window = new GUIStyle("window");
-            
+
             pos = GUILayout.Window("Animation Retarget".GetHashCode(), windowOverlayRect, DoWindow, "Animation Retarget Tools", window);
         }
 
         public static void ShowPlayer()
         {
             if (!isShown)
-            {                
+            {
                 SceneView.duringSceneGui += AnimRetargetWindow.OnSceneGUI;
                 isShown = true;
             }
@@ -56,13 +63,13 @@ namespace Reallusion.Import
         {
             if (isShown)
             {
-                SceneView.duringSceneGui -= AnimRetargetWindow.OnSceneGUI;                
+                SceneView.duringSceneGui -= AnimRetargetWindow.OnSceneGUI;
                 isShown = false;
             }
         }
 
         public static void DoWindow(int id)
-        {            
+        {
             AnimRetargetGUI.DrawRetargeter(pos);
         }
     }

@@ -29,8 +29,15 @@ using UnityEngine;
 using Debug = UnityEngine.Debug;
 using FileMode = System.IO.FileMode;
 
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace Reallusion.Import
 {
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public static class RLToolUpdateUtil
     {
         public const string gitHubReleaseUrl = "https://api.github.com/repos/soupday/ccic_unity_tools_all/releases";

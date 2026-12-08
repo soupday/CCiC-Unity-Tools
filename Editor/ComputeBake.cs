@@ -21,9 +21,16 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ComputeBake
     {
         private readonly GameObject fbx;
@@ -781,7 +788,11 @@ namespace Reallusion.Import
                     bakedMaterial.EnableKeyword("_EMISSION");
                     bakedMaterial.SetTextureIf("_EmissionMap", emissionMap);
                     bakedMaterial.SetColorIf("_EmissionColor", emissiveColor);
+#if UNITY_6000_7_OR_NEWER
+                    bakedMaterial.globalIlluminationFlags = bakedMaterial.globalIlluminationFlags | MaterialGlobalIlluminationFlags.BakedEmission;
+#else
                     bakedMaterial.globalIlluminationFlags = bakedMaterial.globalIlluminationFlags | MaterialGlobalIlluminationFlags.BakedEmissive;
+#endif
                 }
             }
 

@@ -28,9 +28,16 @@ using UnityEngine.Formats.Alembic.Importer;
 using Unity.DemoTeam.Hair;
 using Unity.DemoTeam.DigitalHuman;
 using Object = UnityEngine.Object;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class StrandHair
     {
         private string hairName;

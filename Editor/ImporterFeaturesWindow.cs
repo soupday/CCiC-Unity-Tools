@@ -19,9 +19,16 @@
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ImporterFeaturesWindow : EditorWindow
     {
         static ImporterFeaturesWindow importerFeaturesWindow = null;

@@ -23,10 +23,16 @@ using System.Collections;
 using System.Reflection;
 using UnityEditor;
 using System.Linq;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
     [Serializable]
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ColliderManager : MonoBehaviour
     {
 #if UNITY_EDITOR
