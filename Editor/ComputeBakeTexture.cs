@@ -20,11 +20,17 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
     public enum TexCategory { Default = 0, MinimalDetail = 1, LowDetail = 2, MediumDetail = 3, HighDetail = 4, MaxDetail = 5 }
 
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ComputeBakeTexture
     {
         private readonly RenderTexture renderTexture;

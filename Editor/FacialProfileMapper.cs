@@ -19,6 +19,9 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
@@ -181,6 +184,9 @@ namespace Reallusion.Import
         }
     }
 
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public static class FacialProfileMapper
     {
         public static List<ExpressionMapping> facialProfileMaps = new List<ExpressionMapping>() {

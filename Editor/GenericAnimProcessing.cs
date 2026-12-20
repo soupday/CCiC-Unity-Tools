@@ -24,9 +24,16 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class GenericAnimProcessing
     {
         [MenuItem("Assets/Quick Animation Processing/Merge Generic Animations with Machanim", priority = 2010)]

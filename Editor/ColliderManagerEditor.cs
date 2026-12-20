@@ -24,9 +24,16 @@ using UnityEngine;
 using ColliderSettings = Reallusion.Import.ColliderManager.ColliderSettings;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace Reallusion.Import
 {
     [CustomEditor(typeof(ColliderManager))]
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ColliderManagerEditor : Editor
     {
         private bool drawAllGizmos = true;
@@ -374,7 +381,8 @@ namespace Reallusion.Import
                 foreach (ColliderManager.EnableStatusGameObject clothMesh in colliderManager.clothMeshes)
                 {
                     Cloth c = clothMesh.GameObject.GetComponent<Cloth>();
-                    if (c != null) {
+                    if (c != null)
+                    {
                         clothMesh.EnabledStatus = c.enabled;
                     }
                 }
@@ -409,7 +417,7 @@ namespace Reallusion.Import
                 {
                     Component[] magicaClothInstances = colliderManager.gameObject.GetComponentsInChildren(clothType);
                     List<ColliderManager.EnableStatusGameObject> magicaList = new List<ColliderManager.EnableStatusGameObject>();
-                    foreach(Component magicaComponent in magicaClothInstances)
+                    foreach (Component magicaComponent in magicaClothInstances)
                     {
                         GameObject g = magicaComponent.gameObject;
                         magicaList.Add(new ColliderManager.EnableStatusGameObject(g, Physics.GetMagicaComponentEnableStatus(g)));
@@ -1154,8 +1162,8 @@ namespace Reallusion.Import
         // see: https://forum.unity.com/threads/drawing-capsule-gizmo.354634/#post-4100557
         public static void DrawWireCapsule(Vector3 _pos, Quaternion _rot, float _radius, float _height, ColliderManager.ColliderAxis _axis, Color _color = default(Color))
         {
-			if (_axis == ColliderManager.ColliderAxis.z)
-				_rot = _rot * Quaternion.AngleAxis(90f, Vector3.right);
+            if (_axis == ColliderManager.ColliderAxis.z)
+                _rot = _rot * Quaternion.AngleAxis(90f, Vector3.right);
             if (_color != default(Color))
                 Handles.color = _color;
             Matrix4x4 angleMatrix = Matrix4x4.TRS(_pos, _rot, Handles.matrix.lossyScale);
@@ -1196,7 +1204,7 @@ namespace Reallusion.Import
 
         public void FocusPosition(Vector3 pos)
         {
-			Bounds framingBounds;
+            Bounds framingBounds;
             float mult = 0.35f;
 
             if (colliderManager.transformSymmetrically && colliderManager.frameSymmetryPair && !ColliderManager.AbstractCapsuleCollider.IsNullOrEmpty(colliderManager.mirrorImageAbstractCapsuleCollider))
@@ -1230,65 +1238,65 @@ namespace Reallusion.Import
         }
 
         public void SetGizmos()
-		{
+        {
             // turn on gizmo display (if off) and in 2022.1 or above can supress the drawing
             // of certain gizmos and icons for a cleaner scene
             cachedGizmoState = new ColliderManager.GizmoState();
             //ColliderManager.GizmoState state = colliderManager.cachedGizmoState;
             cachedGizmoState.gizmosEnabled = SceneView.lastActiveSceneView.drawGizmos;
             if (!cachedGizmoState.gizmosEnabled)
-				SceneView.lastActiveSceneView.drawGizmos = true;
+                SceneView.lastActiveSceneView.drawGizmos = true;
 
 #if UNITY_2022_1_OR_NEWER
-			colliderManager.hasGizmoUtility = true;
+            colliderManager.hasGizmoUtility = true;
             bool gizmoState = false;
-			bool iconState = false;
+            bool iconState = false;
             Component[] components = colliderManager.GetComponentsInChildren<Component>();
-			List<Type> usedTypes = new List<Type>();
+            List<Type> usedTypes = new List<Type>();
             foreach (var component in components)
             {
                 // we only need to set the GizmoInfo once per Type so can discard further instances of that Type
                 if (!usedTypes.Contains(component.GetType()))
-				{
+                {
                     usedTypes.Add(component.GetType());
                     if (GizmoUtility.TryGetGizmoInfo(component.GetType(), out GizmoInfo info))
-					{
-						if (colliderManager.gizmoNames.Contains(info.name))
-						{
-							if (info.hasGizmo)
-							{
-								gizmoState = info.gizmoEnabled;
-								info.gizmoEnabled = false;
-							}
+                    {
+                        if (colliderManager.gizmoNames.Contains(info.name))
+                        {
+                            if (info.hasGizmo)
+                            {
+                                gizmoState = info.gizmoEnabled;
+                                info.gizmoEnabled = false;
+                            }
 
-							if (info.hasIcon)
-							{
-								iconState = info.iconEnabled;
-								info.iconEnabled = false;
-							}
-							GizmoUtility.ApplyGizmoInfo(info);
+                            if (info.hasIcon)
+                            {
+                                iconState = info.iconEnabled;
+                                info.iconEnabled = false;
+                            }
+                            GizmoUtility.ApplyGizmoInfo(info);
 
-							if (info.name == "CapsuleCollider") { cachedGizmoState.capsuleEnabled = gizmoState; }
-							else if (info.name == "Cloth") { cachedGizmoState.clothEnabled = gizmoState; }
-							else if (info.name == "SphereCollider") { cachedGizmoState.sphereEnabled = gizmoState; }
-							else if (info.name == "BoxCollider") { cachedGizmoState.boxEnabled = gizmoState; }
-							else if (info.name == "MagicaCapsuleCollider") { cachedGizmoState.magicaCapsuleEnabled = gizmoState; cachedGizmoState.magicaCapsuleIconEnabled = iconState; }
-							else if (info.name == "MagicaCloth") { cachedGizmoState.magicaClothEnabled = gizmoState; cachedGizmoState.magicaClothIconEnabled = iconState; }
-							else if (info.name == "MagicaSphereCollider") { cachedGizmoState.magicaSphereEnabled = gizmoState; cachedGizmoState.magicaSphereIconEnabled = iconState; }
-							else if (info.name == "MagicaPlaneCollider") { cachedGizmoState.magicaPlaneEnabled = gizmoState; cachedGizmoState.magicaPlaneIconEnabled = iconState; }
-						}
-					}
-				}
+                            if (info.name == "CapsuleCollider") { cachedGizmoState.capsuleEnabled = gizmoState; }
+                            else if (info.name == "Cloth") { cachedGizmoState.clothEnabled = gizmoState; }
+                            else if (info.name == "SphereCollider") { cachedGizmoState.sphereEnabled = gizmoState; }
+                            else if (info.name == "BoxCollider") { cachedGizmoState.boxEnabled = gizmoState; }
+                            else if (info.name == "MagicaCapsuleCollider") { cachedGizmoState.magicaCapsuleEnabled = gizmoState; cachedGizmoState.magicaCapsuleIconEnabled = iconState; }
+                            else if (info.name == "MagicaCloth") { cachedGizmoState.magicaClothEnabled = gizmoState; cachedGizmoState.magicaClothIconEnabled = iconState; }
+                            else if (info.name == "MagicaSphereCollider") { cachedGizmoState.magicaSphereEnabled = gizmoState; cachedGizmoState.magicaSphereIconEnabled = iconState; }
+                            else if (info.name == "MagicaPlaneCollider") { cachedGizmoState.magicaPlaneEnabled = gizmoState; cachedGizmoState.magicaPlaneIconEnabled = iconState; }
+                        }
+                    }
+                }
             }
 #endif
             PhysicsSettingsStore.SaveGizmoState(colliderManager, cachedGizmoState);
-		}
+        }
 
         public void ResetGizmos()
-		{
+        {
             cachedGizmoState = PhysicsSettingsStore.RecallGizmoState(colliderManager);
             if (cachedGizmoState == null) return;
-             //ColliderManager.GizmoState state = colliderManager.cachedGizmoState;
+            //ColliderManager.GizmoState state = colliderManager.cachedGizmoState;
             SceneView.lastActiveSceneView.drawGizmos = cachedGizmoState.gizmosEnabled;
 
 #if UNITY_2022_1_OR_NEWER
@@ -1296,38 +1304,38 @@ namespace Reallusion.Import
             bool iconState = false;
             Component[] components = colliderManager.GetComponentsInChildren<Component>();
             List<Type> usedTypes = new List<Type>();
-			foreach (var component in components)
-			{
-				if (!usedTypes.Contains(component.GetType()))
-				{
-					usedTypes.Add(component.GetType());
-					if (GizmoUtility.TryGetGizmoInfo(component.GetType(), out GizmoInfo info))
-					{
-						if (colliderManager.gizmoNames.Contains(info.name))
-						{
-							if (info.name == "CapsuleCollider") { gizmoState = cachedGizmoState.capsuleEnabled; }
-							else if (info.name == "Cloth") { gizmoState = cachedGizmoState.clothEnabled; }
-							else if (info.name == "SphereCollider") { gizmoState = cachedGizmoState.sphereEnabled; }
-							else if (info.name == "BoxCollider") { gizmoState = cachedGizmoState.boxEnabled; }
-							else if (info.name == "MagicaCapsuleCollider") { gizmoState = cachedGizmoState.magicaCapsuleEnabled; iconState = cachedGizmoState.magicaCapsuleIconEnabled; }
-							else if (info.name == "MagicaCloth") { gizmoState = cachedGizmoState.magicaClothEnabled; iconState = cachedGizmoState.magicaClothIconEnabled; }
-							else if (info.name == "MagicaSphereCollider") { gizmoState = cachedGizmoState.magicaSphereEnabled; iconState = cachedGizmoState.magicaSphereIconEnabled; }
-							else if (info.name == "MagicaPlaneCollider") { gizmoState = cachedGizmoState.magicaPlaneEnabled; iconState = cachedGizmoState.magicaPlaneIconEnabled; }
+            foreach (var component in components)
+            {
+                if (!usedTypes.Contains(component.GetType()))
+                {
+                    usedTypes.Add(component.GetType());
+                    if (GizmoUtility.TryGetGizmoInfo(component.GetType(), out GizmoInfo info))
+                    {
+                        if (colliderManager.gizmoNames.Contains(info.name))
+                        {
+                            if (info.name == "CapsuleCollider") { gizmoState = cachedGizmoState.capsuleEnabled; }
+                            else if (info.name == "Cloth") { gizmoState = cachedGizmoState.clothEnabled; }
+                            else if (info.name == "SphereCollider") { gizmoState = cachedGizmoState.sphereEnabled; }
+                            else if (info.name == "BoxCollider") { gizmoState = cachedGizmoState.boxEnabled; }
+                            else if (info.name == "MagicaCapsuleCollider") { gizmoState = cachedGizmoState.magicaCapsuleEnabled; iconState = cachedGizmoState.magicaCapsuleIconEnabled; }
+                            else if (info.name == "MagicaCloth") { gizmoState = cachedGizmoState.magicaClothEnabled; iconState = cachedGizmoState.magicaClothIconEnabled; }
+                            else if (info.name == "MagicaSphereCollider") { gizmoState = cachedGizmoState.magicaSphereEnabled; iconState = cachedGizmoState.magicaSphereIconEnabled; }
+                            else if (info.name == "MagicaPlaneCollider") { gizmoState = cachedGizmoState.magicaPlaneEnabled; iconState = cachedGizmoState.magicaPlaneIconEnabled; }
 
-							if (info.hasGizmo)
-							{
-								info.gizmoEnabled = gizmoState;
-							}
+                            if (info.hasGizmo)
+                            {
+                                info.gizmoEnabled = gizmoState;
+                            }
 
-							if (info.hasIcon)
-							{
-								info.iconEnabled = iconState;
-							}
-							GizmoUtility.ApplyGizmoInfo(info);
-						}
-					}
-				}
-			}
+                            if (info.hasIcon)
+                            {
+                                info.iconEnabled = iconState;
+                            }
+                            GizmoUtility.ApplyGizmoInfo(info);
+                        }
+                    }
+                }
+            }
 #endif
         }
     }

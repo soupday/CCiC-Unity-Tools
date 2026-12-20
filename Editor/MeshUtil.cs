@@ -25,9 +25,15 @@ using UnityEngine;
 using UnityEngine.Diagnostics;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public static class MeshUtil
     {
         public const string INVERTED_FOLDER_NAME = "Inverted Meshes";
@@ -1794,7 +1800,7 @@ namespace Reallusion.Import
                             smoothedNormal += svdTest.normal;
                         else
                             if (Vector3.Dot(svdTest.normal, svdCompare.normal) > threshold)
-                            smoothedNormal += svdCompare.normal;
+                                smoothedNormal += svdCompare.normal;
                     }
 
                     normals[svdTest.index] = smoothedNormal.normalized;

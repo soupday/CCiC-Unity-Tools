@@ -28,9 +28,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace Reallusion.Import
 {
     [Serializable]
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class ImporterWindow : EditorWindow
     {
         // Settings

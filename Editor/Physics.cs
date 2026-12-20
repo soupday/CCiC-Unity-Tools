@@ -26,8 +26,15 @@ using UnityEngine;
 using static Reallusion.Import.ColliderManager;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace Reallusion.Import
 {
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class Physics
     {
         const float MAX_DISTANCE = 0.1f;

@@ -40,9 +40,15 @@ using UnityEngine.Rendering.Universal;
 #if UNITY_POST_PROCESSING_3_1_1
 using UnityEngine.Rendering.PostProcessing;
 #endif
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class UnityLinkImporter
     {
         #region Vars

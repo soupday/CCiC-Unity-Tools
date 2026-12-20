@@ -23,10 +23,17 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Playables;
 using Scene = UnityEngine.SceneManagement.Scene;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
     [InitializeOnLoad]
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class WindowManager
     {
         public static Scene currentScene;

@@ -24,14 +24,21 @@ using System.Linq;
 #if UNITY_EDITOR
 using PhysicsSettings = Reallusion.Import.WeightMapper.PhysicsSettings;
 using ColliderSettings = Reallusion.Import.ColliderManager.ColliderSettings;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 #endif
 
+#if UNITY_EDITOR
 namespace Reallusion.Import
 {
 	[System.Serializable]
+
+#if UNITY_6000_3_OR_NEWER
+	[NoAutoStaticsCleanup]
+#endif
 	public class PhysicsSettingsStore : ScriptableObject
 	{
-#if UNITY_EDITOR
 		public ColliderSettings[] colliderSettings;
 		public List<PhysicsSettings> clothSettings;
 		private const string settingsDir = "Settings";
@@ -324,8 +331,8 @@ namespace Reallusion.Import
 
 			foreach (ColliderManager.AbstractCapsuleCollider c in abstractColliders)
 			{
-                target.Add(new ColliderManager.AbstractCapsuleCollider(null, c.transform.localPosition, c.transform.localRotation, c.height, c.radius, c.name, c.axis, c.isEnabled));
-            }
+				target.Add(new ColliderManager.AbstractCapsuleCollider(null, c.transform.localPosition, c.transform.localRotation, c.height, c.radius, c.name, c.axis, c.isEnabled));
+			}
 
 			PhysicsSettingsStore settings = TryFindSettingsObject(prefab, initialState);
 
@@ -370,76 +377,76 @@ namespace Reallusion.Import
 
 		public static ColliderManager.GizmoState RecallGizmoState(ColliderManager colliderManager)
 		{
-            PhysicsSettingsStore saved = TryFindSettingsObject(colliderManager, false);
+			PhysicsSettingsStore saved = TryFindSettingsObject(colliderManager, false);
 
-            if (saved)
-                return saved.gizmoState;
+			if (saved)
+				return saved.gizmoState;
 
-            return null;
-        }
+			return null;
+		}
 
-        // original methods extended to accomodate different pathing for the 'initial collider state' save data
-        // should be ok to replace the original methods and use [bool initialstate = false] as optional parameter
-        public static PhysicsSettingsStore TryFindSettingsObject(Object obj, bool initialState)
-        {
-            string assetPath = GetSettingsStorePath(obj, initialState);
-            if (!string.IsNullOrEmpty(assetPath))
-            {
-                PhysicsSettingsStore settingsStore = AssetDatabase.LoadAssetAtPath<PhysicsSettingsStore>(assetPath);
+		// original methods extended to accomodate different pathing for the 'initial collider state' save data
+		// should be ok to replace the original methods and use [bool initialstate = false] as optional parameter
+		public static PhysicsSettingsStore TryFindSettingsObject(Object obj, bool initialState)
+		{
+			string assetPath = GetSettingsStorePath(obj, initialState);
+			if (!string.IsNullOrEmpty(assetPath))
+			{
+				PhysicsSettingsStore settingsStore = AssetDatabase.LoadAssetAtPath<PhysicsSettingsStore>(assetPath);
 
-                if (!settingsStore)
-                {
-                    settingsStore = CreateInstance<PhysicsSettingsStore>();
-                    EnsureAssetsFolderExists(Path.GetDirectoryName(assetPath));
-                    AssetDatabase.CreateAsset(settingsStore, assetPath);
-                }
+				if (!settingsStore)
+				{
+					settingsStore = CreateInstance<PhysicsSettingsStore>();
+					EnsureAssetsFolderExists(Path.GetDirectoryName(assetPath));
+					AssetDatabase.CreateAsset(settingsStore, assetPath);
+				}
 
-                return settingsStore;
-            }
+				return settingsStore;
+			}
 
-            Debug.LogError("Unable to open physics settings store for character.");
+			Debug.LogError("Unable to open physics settings store for character.");
 
-            return null;
-        }
+			return null;
+		}
 
-        private static string GetSettingsStorePath(Object obj, bool initialState)
-        {
-            string guid = null;
-            if (obj.GetType() == typeof(ColliderManager))
-            {
-                guid = ((ColliderManager)obj).characterGUID;
-            }
-            else if (obj.GetType() == typeof(WeightMapper))
-            {
-                guid = ((WeightMapper)obj).characterGUID;
-            }
+		private static string GetSettingsStorePath(Object obj, bool initialState)
+		{
+			string guid = null;
+			if (obj.GetType() == typeof(ColliderManager))
+			{
+				guid = ((ColliderManager)obj).characterGUID;
+			}
+			else if (obj.GetType() == typeof(WeightMapper))
+			{
+				guid = ((WeightMapper)obj).characterGUID;
+			}
 
-            string characterPath = null;
-            if (!string.IsNullOrEmpty(guid))
-            {
-                characterPath = AssetDatabase.GUIDToAssetPath(guid);
-            }
-            else
-            {
-                Debug.LogWarning("Unable to determine character physics store path.\nPlease rebuild physics for this character to correct this.");
-                return null;
-            }
+			string characterPath = null;
+			if (!string.IsNullOrEmpty(guid))
+			{
+				characterPath = AssetDatabase.GUIDToAssetPath(guid);
+			}
+			else
+			{
+				Debug.LogWarning("Unable to determine character physics store path.\nPlease rebuild physics for this character to correct this.");
+				return null;
+			}
 
-            string characterFolder;
-            string characterName;
+			string characterFolder;
+			string characterName;
 			if (!string.IsNullOrEmpty(characterPath))
 			{
 				characterFolder = Path.GetDirectoryName(characterPath);
 				characterName = Path.GetFileNameWithoutExtension(characterPath);
-                // determine pathing for the 'initial collider state' save data
-                if (initialState)
+				// determine pathing for the 'initial collider state' save data
+				if (initialState)
 					return Path.Combine(characterFolder, settingsDir, characterName + referenceSettingsDir, settingsFileName + settingsSuffix);
 				else
 					return Path.Combine(characterFolder, settingsDir, characterName, settingsFileName + settingsSuffix);
 			}
-            return null;
-        }
-        // end of additions
-#endif
-    }
+			return null;
+		}
+		// end of additions
+	}
 }
+#endif

@@ -19,12 +19,18 @@
 using System;
 using System.Collections.Generic;
 using UnityEditor;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
     // invoke with FrameTimer.CreateTimer(frameCount, uniqueId, Callback);
     // minimally needs: Callback(object obj, FrameTimerArgs args) { FrameTimer.OnFrameTimerComplete -= Callback; }
 
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class FrameTimerArgs : EventArgs
     {
         public int ident { get; set; }
@@ -35,6 +41,9 @@ namespace Reallusion.Import
         }
     }
 
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class FrameTimer
     {
         int frameCount = 0;

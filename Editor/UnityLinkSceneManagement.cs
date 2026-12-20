@@ -37,12 +37,22 @@ using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.Rendering.Universal;
 #elif UNITY_POST_PROCESSING_3_1_1
 using UnityEngine.Rendering.PostProcessing;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 #else
 
 #endif
 
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace Reallusion.Import
 {
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class UnityLinkSceneManagement
     {
         #region Timeline Asset

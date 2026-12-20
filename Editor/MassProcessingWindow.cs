@@ -22,9 +22,16 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class MassProcessingWindow : EditorWindow
     {
         public static MassProcessingWindow massProcessingWindow;

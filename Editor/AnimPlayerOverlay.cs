@@ -21,10 +21,17 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Overlays;
 using UnityEngine;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
     [Overlay(typeof(SceneView), "Reallusion Import Tools", "Character Preview Tools")]
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class AnimPlayerOverlay : IMGUIOverlay, ITransientOverlay
     {
         //public static AnimPlayerOverlay createdOverlay { get; private set; }

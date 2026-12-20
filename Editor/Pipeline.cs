@@ -24,6 +24,13 @@ using Object = UnityEngine.Object;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 using UnityEditor.Rendering.HighDefinition;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+#endif
+
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
 #endif
 
 namespace Reallusion.Import
@@ -39,6 +46,9 @@ namespace Reallusion.Import
 
     public enum MaterialQuality { None, Default, High, Baked }
 
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public static class Pipeline
     {
         public const string VERSION = "2.2.7";

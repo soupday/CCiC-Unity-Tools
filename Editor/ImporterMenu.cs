@@ -19,9 +19,16 @@
 //#define SOUPDEV
 
 using UnityEditor;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Reallusion.Import
 {
+
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class ImporterMenu : Editor
     {        
         [MenuItem("Reallusion/Import Characters", priority = 1)]

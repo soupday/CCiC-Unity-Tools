@@ -22,11 +22,17 @@ using UnityEngine.Rendering;
 using UnityEditor;
 using System;
 using Object = UnityEngine.Object;
+#if UNITY_6000_3_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 
 namespace Reallusion.Import
 {
     [Serializable]
+#if UNITY_6000_3_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class WeightMapper : MonoBehaviour
     {
 #if UNITY_EDITOR
