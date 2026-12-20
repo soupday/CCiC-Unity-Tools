@@ -1,20 +1,24 @@
 Changelog
 =========
 
+### 2.2.8
+- Fixes to morph animation imports.
+- Fixes for Unity 6.7.
+
 ### 2.2.7
- - Rig Override option enabled for all standard characters.
- - Blendshape normals smoothing build feature added.
- - Unity 6.5 fixes.
- - Prop import fixes.
- - Prop animation player fixes.
- - Character relink fix.
- - Fix to dynamic bone physics setup.
- - CC/iC Plugin update / installer UI added (Windows only)
- - Preserves edited texture references on rebuild.
- - Error checking added for character data.
- - Added mobile specific version of skin shader.
- - Added signed shader and runtime packages for Unity 6.6.
-    - MIT Licence files added to runtime and shader packages.
+- Rig Override option enabled for all standard characters.
+- Blendshape normals smoothing build feature added.
+- Unity 6.5 fixes.
+- Prop import fixes.
+- Prop animation player fixes.
+- Character relink fix.
+- Fix to dynamic bone physics setup.
+- CC/iC Plugin update / installer UI added (Windows only)
+- Preserves edited texture references on rebuild.
+- Error checking added for character data.
+- Added mobile specific version of skin shader.
+- Added signed shader and runtime packages for Unity 6.6.
+   - MIT Licence files added to runtime and shader packages.
 
 
 ### 2.2.6

@@ -51,7 +51,7 @@ namespace Reallusion.Import
 #endif
     public static class Pipeline
     {
-        public const string VERSION = "2.2.7";
+        public const string VERSION = "2.2.8";
 
 #if HDRP_10_5_0_OR_NEWER
         // version
